@@ -26,7 +26,8 @@ jobs:
 
       - name: Build Angular application
         run: npm run build
-          test:
+
+  test:
     needs: build
     runs-on: ubuntu-latest
 

@@ -1,0 +1,120 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background-color: #0f172a;
+  color: white;
+  font-family: Arial, sans-serif;
+  padding: 40px 15px;
+  box-sizing: border-box;
+}
+
+.container {
+  max-width: 500px;
+  margin: 30px auto;
+  padding: 30px;
+  background-color: #1e293b;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px #00000040;
+}
+
+h1 {
+  color: #38bdf8;
+  text-align: center;
+  font-size: 28px;
+}
+
+p {
+  color: #cbd5e1;
+  text-align: center;
+}
+
+label {
+  display: block;
+  margin-top: 25px;
+  margin-bottom: 10px;
+}
+
+.password-field {
+  display: flex;
+  gap: 10px;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #475569;
+  border-radius: 8px;
+  background-color: #0f172a;
+  color: white;
+  font-size: 16px;
+}
+
+button {
+  background-color: #38bdf8;
+  color: #0f172a;
+  border: none;
+  padding: 12px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:hover {
+  background-color: #7dd3fc;
+}
+
+.strength-bar {
+  height: 12px;
+  background-color: #334155;
+  border-radius: 10px;
+  margin-top: 25px;
+  overflow: hidden;
+}
+
+.strength-fill {
+  height: 100%;
+  transition: width 0.3s;
+}
+
+.weak {
+  background-color: #ef4444;
+}
+
+.medium {
+  background-color: #f59e0b;
+}
+
+.strong {
+  background-color: #22c55e;
+}
+
+h2 {
+  text-align: center;
+  font-size: 20px;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  padding: 10px;
+  color: #f87171;
+}
+
+li.valid {
+  color: #4ade80;
+}
+
+.clear-button {
+  width: 100%;
+  margin-top: 15px;
+}
+
+.privacy {
+  font-size: 12px;
+  margin-top: 25px;
+  line-height: 1.5;
+}

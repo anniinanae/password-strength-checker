@@ -1,12 +1,34 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 
 @Component({
-  imports: [RouterOutlet],
   selector: 'app-root',
-  styleUrl: './app.css',
+  imports: [FormsModule],
   templateUrl: './app.html',
+  styleUrl: './app.css'
 })
 export class App {
-  protected readonly title = signal('password-strength-checker');
+  password = '';
+  showPassword = false;
+
+  get checks() {
+    return [
+      { label: 'Vähintään 12 merkkiä', valid: this.password.length >= 12 },
+      { label: 'Iso kirjain', valid: /[A-Z]/.test(this.password) },
+      { label: 'Pieni kirjain', valid: /[a-z]/.test(this.password) },
+      { label: 'Numero', valid: /[0-9]/.test(this.password) },
+      { label: 'Erikoismerkki', valid: /[^a-zA-Z0-9\s]/.test(this.password) }
+    ];
+  }
+
+  get score(): number {
+    return this.checks.filter(check => check.valid).length;
+  }
+
+  get strength(): string {
+    if (!this.password) return 'Syötä salasana';
+    if (this.score <= 2) return 'Heikko';
+    if (this.score <= 4) return 'Kohtalainen';
+    return 'Vahva sääntöjen perusteella';
+  }
 }
